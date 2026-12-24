@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "3437bf61-5102-4107-8552-824d8d3bec7d",
+    "name": "Coverarr",
+    "description": "Read-only on-demand artwork and metadata for existing Jellyfin library items.",
+    "overview": "Fill missing Jellyfin artwork and metadata as you browse.",
+    "owner": "harrisonk0",
+    "category": "Metadata",
+    "versions": [
+      {
+        "version": "0.1.0.0",
+        "changelog": "Initial public preview for Jellyfin 12.4.0.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/harrisonk0/Coverarr/releases/download/v0.1.0/Coverarr-0.1.0.zip",
+        "checksum": "7c52c7a4a1620832186a39931caf522c",
+        "timestamp": "2026-12-24T22:05:00Z"
+      }
+    ]
+  }
+]

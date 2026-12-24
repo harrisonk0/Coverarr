@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+/dist/
+/TestResults/
+.env
+.env.*
+*.user
+*.db
+*.db-shm
+*.db-wal
+*.pfx

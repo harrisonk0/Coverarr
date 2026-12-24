@@ -1,0 +1,43 @@
+<div id="CoverarrConfiguration" data-role="page" class="page type-interior pluginConfigurationPage">
+    <div data-role="content"><div class="content-primary">
+        <form>
+            <h2>Coverarr</h2>
+            <p>Fills gaps in existing items on demand. Nothing is written to your library database.</p>
+            <label class="checkboxContainer"><input is="emby-checkbox" id="Enabled" type="checkbox"><span>Enable the overlay</span></label>
+            <div class="inputContainer"><label for="MediaRoots">Allowed library folders, one absolute folder per line</label><textarea is="emby-textarea" id="MediaRoots" rows="4" spellcheck="false"></textarea></div>
+            <p>Configure your TMDB API key on the server. This page does not display or store it.</p>
+            <label class="checkboxContainer"><input is="emby-checkbox" id="EnableArtwork" type="checkbox"><span>Artwork</span></label>
+            <label class="checkboxContainer"><input is="emby-checkbox" id="EnableGridArtwork" type="checkbox"><span>Artwork in grids and search</span></label>
+            <label class="checkboxContainer"><input is="emby-checkbox" id="EnableEpisodeStills" type="checkbox"><span>Episode stills</span></label>
+            <label class="checkboxContainer"><input is="emby-checkbox" id="EnableSeasonArtwork" type="checkbox"><span>Season artwork</span></label>
+            <label class="checkboxContainer"><input is="emby-checkbox" id="EnableExtraMetadata" type="checkbox"><span>Extra title metadata and artwork types</span></label>
+            <label class="checkboxContainer"><input is="emby-checkbox" id="IncludeStreamFiles" type="checkbox"><span>Include local .strm files (contents are never read)</span></label>
+            <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+        </form>
+    </div></div>
+    <script type="text/javascript">
+        (() => {
+            const page = document.getElementById('CoverarrConfiguration');
+            const id = '3437bf61-5102-4107-8552-824d8d3bec7d';
+            const flags = ['Enabled', 'EnableArtwork', 'EnableGridArtwork', 'EnableEpisodeStills', 'EnableSeasonArtwork', 'EnableExtraMetadata', 'IncludeStreamFiles'];
+            page.addEventListener('pageshow', async () => {
+                Dashboard.showLoadingMsg();
+                try {
+                    const config = await ApiClient.getPluginConfiguration(id);
+                    flags.forEach(key => { page.querySelector('#' + key).checked = Boolean(config[key]); });
+                    page.querySelector('#MediaRoots').value = (config.MediaRoots || []).join('\n');
+                } finally { Dashboard.hideLoadingMsg(); }
+            });
+            page.querySelector('form').addEventListener('submit', async event => {
+                event.preventDefault();
+                Dashboard.showLoadingMsg();
+                try {
+                    const config = await ApiClient.getPluginConfiguration(id);
+                    flags.forEach(key => { config[key] = page.querySelector('#' + key).checked; });
+                    config.MediaRoots = page.querySelector('#MediaRoots').value.split(/\r?\n/).map(path => path.trim()).filter(Boolean).slice(0, 64);
+                    Dashboard.processPluginConfigurationUpdateResult(await ApiClient.updatePluginConfiguration(id, config));
+                } finally { Dashboard.hideLoadingMsg(); }
+            });
+        })();
+    </script>
+</div>
